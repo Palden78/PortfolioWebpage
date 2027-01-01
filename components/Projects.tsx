@@ -16,55 +16,81 @@ type Project = {
 const devProjects: Project[] = [
   {
     number: "01",
-    title: "APSAP Research Assistant",
+    title: "ArchAI",
     description:
-      "A retrieval-augmented archaeological research assistant built to help researchers retrieve grounded information from a curated collection of archaeological sources.",
-    stack: ["Next.js", "React", "FastAPI", "MySQL", "ChromaDB", "Docker"],
+      "A full-stack archaeological research and education assistant that helps researchers search excavation literature, explore structured artifact records, and ask questions grounded in source documents.",
+    stack: ["Next.js 15", "React 19", "TypeScript", "FastAPI", "LangChain", "PostgreSQL", "ChromaDB", "Docker"],
     problem:
-      "Archaeological knowledge was distributed across research documents, making it difficult to find relevant information quickly while keeping answers grounded in the original sources.",
+      "Archaeological reports and research papers contain valuable information, but that knowledge is difficult to search across documents and structured excavation records.",
     approach:
-      "Built a full-stack RAG system combining document processing, vector retrieval, structured data, and an interactive web interface for source-grounded answers.",
+      "Built a document-ingestion and RAG pipeline with OCR, GROBID metadata extraction, ChromaDB embeddings, scoped document stores, and a tool-calling agent that can also query structured finding records through safe read-only SQL.",
     learned:
-      "How retrieval quality, document processing, chunking, evaluation, and clear system boundaries matter as much as the language model in an AI application.",
+      "How to bring together document processing, vector retrieval, structured databases, agent tools, and source citations in a complex full-stack AI application.",
   },
   {
     number: "02",
     title: "Kanban Task Board",
     description:
-      "A full-stack Kanban application that evolved from a local task board into an authenticated workspace with persistent backend storage and caching.",
-    stack: ["React", "TypeScript", "Vite", "FastAPI", "PostgreSQL", "Redis", "Docker"],
+      "A full-stack task management application with a local demo board and an authenticated workspace backed by a persistent API and database.",
+    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "FastAPI", "PostgreSQL", "Redis", "Docker"],
     problem:
-      "A simple task board became an opportunity to explore authentication, persistent data, ownership, API design, and the infrastructure behind a multi-user application.",
+      "A basic task board offered a practical way to explore what changes when a single-user interface becomes a multi-user application with authentication and persistent data.",
     approach:
-      "Built demo and authenticated workflows, JWT authentication, owner-scoped task CRUD, PostgreSQL persistence, Alembic migrations, Redis caching, Docker Compose, and GitHub Actions CI.",
+      "Implemented registration and login, session restoration, owner-scoped task CRUD, PostgreSQL persistence with Alembic migrations, Redis caching, Docker Compose services, and GitHub Actions checks.",
     learned:
-      "How frontend state, authentication, database ownership, caching, migrations, testing, and deployment concerns fit together in a real full-stack system.",
+      "How authentication, API boundaries, data ownership, caching, migrations, integration tests, and frontend state work together in a full-stack system.",
   },
   {
     number: "03",
     title: "Workout Tracker",
     description:
-      "A local-first iPhone workout tracker built to replace an inconvenient notes-based workflow with structured workout logging, progress tracking, and reliable data backup.",
-    stack: ["Expo", "React Native", "TypeScript", "SQLite", "XLSX"],
+      "A local-first mobile workout tracker built to replace a notes-based logging workflow with structured workout history, progress insights, and spreadsheet backup.",
+    stack: ["Expo", "React Native", "TypeScript", "Expo Router", "SQLite", "SheetJS"],
     problem:
-      "Recording workouts in a notes app made structured tracking, reviewing progress, and maintaining workout history unnecessarily difficult.",
+      "Logging workouts in a notes app made it difficult to review training history, track progression, and keep records in a consistent structure.",
     approach:
-      "Built a native mobile application with SQLite persistence, calendar logging, custom exercises, progression statistics, streak tracking, and XLSX export/import with validation and atomic restoration.",
+      "Built calendar-based workout logging, custom exercises, progression statistics, personal records, streaks, and monthly XLSX export/import with validation, preview, and atomic database restoration.",
     learned:
-      "How local persistence, transactional imports, data validation, mobile navigation, and designing around an actual personal workflow shape a useful application.",
+      "How local persistence, transactional imports, file validation, mobile navigation, and thoughtful UX can turn a personal workflow into a reliable application.",
   },
   {
     number: "04",
     title: "URL Shortener",
     description:
-      "A backend-focused URL shortening service built to explore the fundamentals of designing, persisting, and deploying a small production-style API.",
-    stack: ["FastAPI", "PostgreSQL", "Docker", "Python"],
+      "A backend-focused URL shortening service developed to explore the fundamentals of designing and deploying a small production-style API.",
+    stack: ["FastAPI", "Python", "PostgreSQL", "Docker"],
     problem:
-      "A URL shortener appears simple, but even a small service requires decisions around data modeling, validation, HTTP behavior, persistence, and deployment.",
+      "Even a seemingly simple URL shortener requires careful decisions around API behavior, input validation, data modeling, persistence, and deployment.",
     approach:
-      "Designed a REST API backed by PostgreSQL and containerized the service with Docker, keeping application logic, persistence, and deployment concerns clearly separated.",
+      "Designed a REST API backed by PostgreSQL and containerized the application, separating the API, database, and runtime configuration.",
     learned:
-      "How small backend systems expose core engineering concepts such as database modeling, API design, validation, configuration, and deployment.",
+      "How core backend concepts such as HTTP routing, relational data modeling, validation, configuration, and containerized deployment fit together.",
+  },
+  {
+    number: "05",
+    title: "WaveCheck 3000",
+    description:
+      "A privacy-first haircut recommendation app that uses browser-based face-shape estimation and personal preferences to help users discover styles to show their barber.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "MediaPipe"],
+    problem:
+      "Choosing a haircut can be difficult when inspiration images do not account for face shape, hair characteristics, maintenance preferences, or the style someone actually wants.",
+    approach:
+      "Built an in-browser webcam scanning flow with MediaPipe Face Landmarker, ranked haircut recommendations across six face shapes, preference filters, match scores, and barber-ready notes. Camera processing stays in the browser; no photo upload or account is required.",
+    learned:
+      "How to build an interactive browser-side computer vision experience, combine multiple signals into a transparent recommendation system, and make privacy part of the product design.",
+  },
+  {
+    number: "06",
+    title: "KeySound FX",
+    description:
+      "A lightweight macOS desktop app that plays a chosen sound whenever a keyboard key is pressed.",
+    stack: ["Python", "Tkinter", "PyObjC", "Quartz Event Services", "macOS"],
+    problem:
+      "I wanted a fun, customizable keyboard sound effect experience while learning how desktop applications can interact with operating-system event APIs.",
+    approach:
+      "Used macOS Quartz Event Services to observe key-down events, a file picker for custom audio, and afplay for playback, with an emergency stop control and Accessibility permission checks.",
+    learned:
+      "How operating-system event taps work, how macOS privacy permissions affect input monitoring, and how to connect a desktop UI to native system functionality.",
   },
 ];
 
@@ -73,22 +99,14 @@ const cybersecurityProjects: Project[] = [
     number: "01",
     title: "GraphSentry",
     description:
-      "A security posture and vulnerability management platform exploring how SOC analysts can investigate infrastructure assets and vulnerability findings through a GraphQL-based system.",
-    stack: [
-      "FastAPI",
-      "Strawberry GraphQL",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "Apollo Client",
-    ],
+      "A security posture and vulnerability management platform for exploring how SOC analysts can investigate infrastructure assets and vulnerability findings through a GraphQL-based system.",
+    stack: ["Python", "FastAPI", "Strawberry GraphQL", "React", "TypeScript", "PostgreSQL", "SQLAlchemy", "Apollo Client"],
     problem:
-      "Security data often spans infrastructure assets, vulnerabilities, remediation state, and threat intelligence, creating complex relationships that are awkward to query through rigid REST endpoints.",
+      "Security data spans infrastructure assets, vulnerability findings, remediation status, and threat intelligence. Querying these relationships through rigid endpoints can lead to inefficient requests and complex client logic.",
     approach:
-      "Built a GraphQL architecture with typed schemas, nested asset-to-vulnerability queries, DataLoaders to address N+1 queries, field-level authorization, Apollo caching, and background ingestion of CISA KEV and NIST NVD vulnerability data.",
+      "Built a schema-first GraphQL API with nested asset-to-vulnerability queries, Strawberry DataLoaders to batch database access and address N+1 queries, field-level authorization, Apollo Client caching, and background ingestion of CISA KEV and NIST NVD data.",
     learned:
-      "How GraphQL changes API design, how DataLoaders control database access patterns, and how security tooling connects asset inventory, vulnerability intelligence, authorization, and analyst workflows.",
+      "How GraphQL schema design, resolver performance, normalized client caching, authorization, and vulnerability intelligence fit into a security operations workflow.",
   },
 ];
 
